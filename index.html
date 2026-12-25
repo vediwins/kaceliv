@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kacey Liv — Independent Companion | Winnipeg</title>
+    <!-- Fonts: Cormorant Garamond (pink serif vibe) + Inter (clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Optional 18+ Age Gate (toggle in script.js) -->
+    <div id="ageGate" class="age-gate hidden" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+        <div class="age-gate-card glass">
+            <h2 id="ageTitle">18+ Confirmation</h2>
+            <p>This website contains adult-oriented information and imagery. You must be 18 years or older to enter.</p>
+            <div class="age-actions">
+                <button id="enterSiteBtn" class="btn btn-primary">I am 18+ — Enter</button>
+                <a href="https://www.google.com" class="btn btn-outline">Exit</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background: Scribble pattern (nod to original) + ambient glow -->
+    <div class="bg-layer" aria-hidden="true">
+        <div class="bg-scribbles"></div>
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <!-- Clicking brand refreshes / returns home -->
+            <a href="kaceyliv.com" class="brand" aria-label="Kacey Liv - Reload Home">
+                <span class="brand-serif">Kacey Liv</span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#links" class="nav-link">Links</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#links" class="nav-cta">Book Now 💋</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+            <div class="hero-grid">
+                <!-- Left: Welcome Text & Badges -->
+                <div class="hero-text reveal">
+                    <div class="status-pill">
+                        <span class="dot"></span> Independent Companion · Winnipeg, MB
+                    </div>
+                    <h1 class="hero-title">
+                        Welcome to my <span class="gradient-text">world</span> 🌍
+                    </h1>
+                    <p class="hero-subtitle">
+                        28-year-old blonde, tattooed companion. Laid-back vibes, dinner dates, and unhurried 2hr+ bookings where deep fantasies come to life.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#links" class="btn btn-primary">Visit With Me 💋</a>
+                        <a href="#gallery" class="btn btn-glass">View Gallery</a>
+                    </div>
+
+                    <!-- Quick Highlights -->
+                    <div class="quick-facts">
+                        <div class="fact"><span>Age</span><strong>28</strong></div>
+                        <div class="fact"><span>Based In</span><strong>Winnipeg</strong></div>
+                        <div class="fact"><span>Bookings</span><strong>2hr+ Preferred</strong></div>
+                        <div class="fact"><span>Since</span><strong>2021 / 2023</strong></div>
+                    </div>
+                </div>
+
+                <!-- Right: Hero Portrait Slot (Red Dress Photo) -->
+                <div class="hero-visual reveal">
+                    <div class="portrait-frame">
+                        <!-- REPLACE src WITH HER RED DRESS PHOTO -->
+                        <img
+                            src="assets/kacey-hero.jpg"
+                            alt="Kacey Liv in red dress"
+                            class="portrait-img"
+                            onerror="this.style.display='none'; this.parentElement.classList.add('img-missing');"
+                        >
+                        <div class="img-placeholder">
+                            <span class="placeholder-icon">📸</span>
+                            <span>Hero Photo Slot</span>
+                            <small>Replace <code>assets/kacey-hero.jpg</code></small>
+                        </div>
+                        <div class="portrait-caption">
+                            <span>Kacey Liv</span>
+                            <span>Winnipeg · 28</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION (Exact Bio from Original + Enhancements) -->
+        <section class="section about-section" id="about">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">About Me</span>
+                    <h2 class="section-title">My Little Slice of Heaven</h2>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-card glass reveal">
+                        <p class="lead">
+                            Hello! I am Kacey Liv! Welcome to my little slice of heaven.
+                        </p>
+
+                        <p>
+                            I am a 28 year old Blonde tattooed companion based out of Winnipeg Manitoba. I started my journey in this industry in 2021 with the HoneyPot group starting with sexually charged erotic massage sessions.
+                        </p>
+
+                        <p>
+                            I thoroughly enjoyed my time with my massage group, though I always felt I was missing out in some way. I took a step back to focus on personal goals and in 2023 I re-entered the industry and joined a local Spa... there I fell Inlove with my crafts and really started to flourish and find my groove within the Industry.
+                        </p>
+
+                        <p>
+                            Fast forward to now and I am an experienced independent companion who really enjoys the more laid back life. Dinner dates and longer bookings (2hr+) are my preferred options. It gives me time to fully pamper you in every way, get to know you on a deeper level and find those deep hidden fantasies to make them come to life.
+                        </p>
+                    </div>
+
+                    <!-- Sidebar Vibe Cards -->
+                    <aside class="about-sidebar reveal">
+                        <div class="info-tile glass">
+                            <h3>Experience</h3>
+                            <ul>
+                                <li>Independent Companion</li>
+                                <li>HoneyPot Group Alumna (2021)</li>
+                                <li>Local Spa Re-entry (2023)</li>
+                                <li>2hr+ & Dinner Dates</li>
+                            </ul>
+                        </div>
+                        <div class="info-tile glass accent-tile">
+                            <h3>Ideal Booking</h3>
+                            <p>Unrushed evenings, dinner dates, and longer sessions where we can explore every fantasy at our own pace.</p>
+                            <a href="#links" class="inline-link">See Booking Links →</a>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALLERY / PHOTO PLACEHOLDERS -->
+        <section class="section gallery-section" id="gallery">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Gallery</span>
+                    <h2 class="section-title">Pictures &amp; Banners</h2>
+                    <p class="section-desc">Click any photo to view full screen. Replace image files in <code>assets/</code>.</p>
+                </div>
+
+                <!-- Wide Banner Slot (matches screenshot 2 "Kacey Liv" pink banner) -->
+                <div class="banner-slot glass reveal" data-lightbox="assets/kacey-banner.jpg" data-caption="Kacey Liv Banner">
+                    <img
+                        src="assets/kacey-banner.jpg"
+                        alt="Kacey Liv Banner"
+                        onerror="this.style.display='none'; this.parentElement.classList.add('img-missing');"
+                    >
+                    <div class="img-placeholder">
+                        <span class="placeholder-icon">🖼️</span>
+                        <span>Wide Banner Slot (Pink "Kacey Liv" Graphic)</span>
+                        <small>Replace <code>assets/kacey-banner.jpg</code></small>
+                    </div>
+                </div>
+
+                <!-- 4-Photo Grid Slots -->
+                <div class="gallery-grid">
+                    <div class="gallery-item glass reveal" data-lightbox="assets/kacey-1.jpg" data-caption="Kacey Liv — Photo 1">
+                        <img src="assets/kacey-1.jpg" alt="Kacey Liv photo 1" onerror="this.style.display='none'; this.parentElement.classList.add('img-missing');">
+                        <div class="img-placeholder">
+                            <span class="placeholder-icon">📷</span>
+                            <span>Photo Slot 1</span>
+                            <small><code>assets/kacey-1.jpg</code></small>
+                        </div>
+                    </div>
+                    <div class="gallery-item glass reveal" data-lightbox="assets/kacey-2.jpg" data-caption="Kacey Liv — Photo 2">
+                        <img src="assets/kacey-2.jpg" alt="Kacey Liv photo 2" onerror="this.style.display='none'; this.parentElement.classList.add('img-missing');">
+                        <div class="img-placeholder">
+                            <span class="placeholder-icon">📷</span>
+                            <span>Photo Slot 2</span>
+                            <small><code>assets/kacey-2.jpg</code></small>
+                        </div>
+                    </div>
+                    <div class="gallery-item glass reveal" data-lightbox="assets/kacey-3.jpg" data-caption="Kacey Liv — Photo 3">
+                        <img src="assets/kacey-3.jpg" alt="Kacey Liv photo 3" onerror="this.style.display='none'; this.parentElement.classList.add('img-missing');">
+                        <div class="img-placeholder">
+                            <span class="placeholder-icon">📷</span>
+                            <span>Photo Slot 3</span>
+                            <small><code>assets/kacey-3.jpg</code></small>
+                        </div>
+                    </div>
+                    <div class="gallery-item glass reveal" data-lightbox="assets/kacey-4.jpg" data-caption="Kacey Liv — Photo 4">
+                        <img src="assets/kacey-4.jpg" alt="Kacey Liv photo 4" onerror="this.style.display='none'; this.parentElement.classList.add('img-missing');">
+                        <div class="img-placeholder">
+                            <span class="placeholder-icon">📷</span>
+                            <span>Photo Slot 4</span>
+                            <small><code>assets/kacey-4.jpg</code></small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LINKS SECTION ("MY LINKS" + Social Media SVGs) -->
+        <section class="section links-section" id="links">
+            <div class="container narrow">
+                <div class="section-header reveal">
+                    <span class="section-tag">My Links</span>
+                    <h2 class="section-title">Connect &amp; Book</h2>
+                </div>
+
+                <!-- Main Primary Link Buttons (matching screenshot) -->
+                <div class="primary-links reveal">
+                    <a href="tel:2045104707" target="_blank" rel="noopener noreferrer" class="big-link-card glass primary-glow">
+                        <div class="big-link-left">
+                            <span class="big-link-kicker">Bookings &amp; Screening</span>
+                            <span class="big-link-title">VISIT WITH ME 💋</span>
+                        </div>
+                        <span class="big-link-arrow">→</span>
+                    </a>
+
+                    <a href="https://www.loyalfans.com/kaceyliv" target="_blank" rel="noopener noreferrer" class="big-link-card glass">
+                        <div class="big-link-left">
+                            <span class="big-link-kicker">Exclusive Content &amp; DMs</span>
+                            <span class="big-link-title">LOYAL FANS 🔞</span>
+                        </div>
+                        <span class="big-link-arrow">→</span>
+                    </a>
+                </div>
+
+                <!-- Social Media Accurate SVG Row -->
+                <div class="social-block glass reveal">
+                    <h3 class="social-heading">Follow &amp; Message Directly</h3>
+                    <p class="social-sub">Tap an icon to open the profile or start a text.</p>
+
+                    <div class="social-grid">
+                        <!-- Telegram -->
+                        <a href="https://t.me/KaceyLivWpg" target="_blank" rel="noopener noreferrer" class="social-item" aria-label="Telegram" title="Telegram">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                            <span>Telegram</span>
+                        </a>
+
+                        <!-- Snapchat -->
+                        <a href="https://www.snapchat.com/@kaceylivwpg" target="_blank" rel="noopener noreferrer" class="social-item" aria-label="Snapchat" title="Snapchat">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-2.943-1.244-.45-.51-1.05-.825-1.77-.99-.255-.06-.54-.074-.839-.074-.54 0-.976.09-1.348.18-.24.06-.435.105-.585.105-.375 0-.54-.24-.615-.51-.06-.195-.105-.375-.135-.57-.045-.195-.105-.48-.165-.57-1.875-.285-2.91-.705-3.15-1.275-.03-.075-.045-.15-.045-.225-.015-.24.165-.465.42-.51 3.27-.54 4.74-3.884 4.79-4.02l.015-.015c.18-.345.21-.645.12-.87-.195-.45-.885-.675-1.335-.81-.135-.045-.255-.09-.345-.12-.825-.33-1.23-.72-1.215-1.17 0-.36.285-.69.735-.84.15-.06.33-.09.51-.09.12 0 .3.015.465.105.375.18.735.285 1.035.3.195 0 .33-.045.405-.09-.015-.165-.03-.33-.045-.51l-.015-.06c-.105-1.63-.225-3.654.3-4.847C7.86 1.07 11.216.793 12.206.793z"/></svg>
+                            <span>Snapchat</span>
+                        </a>
+
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/kaceyliv" target="_blank" rel="noopener noreferrer" class="social-item" aria-label="Instagram" title="Instagram">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            <span>Instagram</span>
+                        </a>
+
+                        <!-- X (Twitter) -->
+                        <a href="https://x.com/littlebbriot" target="_blank" rel="noopener noreferrer" class="social-item" aria-label="X (Twitter)" title="X (Twitter)">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            <span>X / Twitter</span>
+                        </a>
+
+                        <!-- SMS / Text Message -->
+                        <!-- <a href="tel:2045104707" class="social-item" aria-label="Text Message (SMS)" title="Text Message">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 11H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z"/></svg>
+                            <span>phone</span>
+                        </a> -->
+
+                        <!-- Butterfly (Bluesky / Custom Link as in original) -->
+                        <a href="https://bsky.app/profile/kaceylivwpg.bsky.social" target="_blank" rel="noopener noreferrer" class="social-item" aria-label="Butterfly / Bluesky" title="Butterfly / Bluesky">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M12 10.5C10.8 8.2 7.8 4 5.2 2.2 2.9.6 2 .9 2 3.2c0 1.5.4 4.4.7 5.5.4 1.5 1.6 2.2 3.5 2.5-2.3.4-3.8 1.3-4.2 2.8-.4 1.5 1.2 2.3 2.8 1.6 2.2-.9 5.2-3.8 7.2-5.1zm0 0c1.2-2.3 4.2-6.5 6.8-8.3 2.3-1.6 3.2-1.3 3.2 1 0 1.5-.4 4.4-.7 5.5-.4 1.5-1.6 2.2-3.5 2.5 2.3.4 3.8 1.3 4.2 2.8.4 1.5-1.2 2.3-2.8 1.6-2.2-.9-5.2-3.8-7.2-5.1z"/></svg>
+                            <span>Bluesky</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT / QUICK CTA FOOTER SECTION -->
+        <section class="section contact-section" id="contact">
+            <div class="container narrow">
+                <div class="contact-card glass reveal">
+                    <h2>Ready to Book or Have a Question?</h2>
+                    <p>Reach out via Telegram, Snapchat, or text with your preferred date, time, and booking length (2hr+ encouraged).</p>
+
+                    <div class="contact-actions">
+                        <!-- Copy contact button uses JS -->
+                        <button class="btn btn-primary" id="copyContactBtn" data-copy="+1 (204) 510-4707">
+                            Copy Phone Number 📋
+                        </button>
+                        <a href="https://t.me/KaceyLivWpg" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
+                            Message on Telegram
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a href="./" class="footer-brand">Kacey Liv</a>
+            <p class="footer-copy">&copy; <span id="year"></span> Kacey Liv · Winnipeg, MB · All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#links">Links</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal for Gallery -->
+    <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Image preview">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+        <img id="lightboxImg" src="" alt="Preview">
+        <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
