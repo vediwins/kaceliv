@@ -583,7 +583,7 @@ code {
     position: relative;
     border-radius: var(--radius-lg);
     overflow: hidden;
-    aspect-ratio: 16 / 6;
+    aspect-ratio: 16 / 9;
     margin-bottom: 1.25rem;
     cursor: pointer;
 }
