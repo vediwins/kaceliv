@@ -829,7 +829,107 @@ code {
     border: 1px solid rgba(2, 132, 199, 0.18);
     margin-top: 0.35rem;
 }
+/* ==========================================
+   RATE TAGLINE CHIPS ("one, two, ...")
+   ========================================== */
+.rate-tagline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0.1rem 0 1rem;
+}
 
+.rate-tagline span {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.24rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: var(--blue-deep);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(2, 132, 199, 0.16);
+}
+
+/* Notes at the bottom of rate cards */
+.rate-note {
+    margin-top: 1rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius-sm);
+    background: rgba(241, 248, 253, 0.8);
+    border: 1px solid rgba(2, 132, 199, 0.1);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+.Additional-info {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.24rem 0.55rem;
+    border-radius: 999px;
+    padding: 0.24rem 0.55rem;
+    border: 1px solid rgba(2, 132, 199, 0.16);
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--blue-deep);
+}
+/* ==========================================
+   RESTRICTIONS CARD
+   ========================================== */
+.restrictions-card .rate-card-head {
+    border-bottom-color: rgba(220, 38, 38, 0.15);
+}
+
+.restrictions-card .rate-card-head h4 {
+    color: #b91c1c;
+}
+
+.restrictions-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.restriction-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #b91c1c;
+    background: rgba(254, 226, 226, 0.75);
+    border: 1px solid rgba(248, 113, 113, 0.35);
+}
+
+.restriction-chip::before {
+    content: "✕";
+    font-size: 0.68rem;
+    font-weight: 700;
+    opacity: 0.8;
+}
+
+.restrictions-note {
+    border-color: rgba(248, 113, 113, 0.18);
+    background: rgba(254, 242, 242, 0.6);
+    color: rgba(127, 29, 29, 0.72);
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .rate-tagline span {
+        font-size: 0.66rem;
+        padding: 0.22rem 0.5rem;
+    }
+
+    .restriction-chip {
+        font-size: 0.74rem;
+    }
+}
 /* Rates */
 .rates-wrap {
     margin-bottom: 3rem;
