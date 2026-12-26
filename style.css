@@ -903,7 +903,10 @@ code {
     position: fixed;
     bottom: 1.5rem;
     left: 50%;
-    transform: translateX(-50%) translateY(120%);
+    transform: translateX(-50%) translateY(24px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
     background: #1b1424;
     border: 1px solid rgba(244, 114, 182, 0.45);
     color: #fff;
@@ -911,14 +914,15 @@ code {
     border-radius: 999px;
     font-size: 0.88rem;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-    transition: transform 0.35s var(--ease);
+    transition: transform 0.35s var(--ease), opacity 0.35s var(--ease), visibility 0.35s;
     z-index: 400;
 }
 
 .toast.show {
     transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    visibility: visible;
 }
-
 /* ==========================================
    14. SCROLL REVEAL
    ========================================== */
