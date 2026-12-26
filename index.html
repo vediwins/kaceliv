@@ -4,38 +4,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kacey Liv — Independent Companion | Winnipeg</title>
-    <!-- Fonts: Cormorant Garamond (pink serif vibe) + Inter (clean UI) -->
+    <meta name="description" content="Kacey Liv — well-respected independent companion in Winnipeg. Black-haired, tattooed, GFE & more. Inclusive menu, reviews that match the service. Bookings by text only.">
+    <!-- Fonts: Cormorant Garamond + Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="age-locked">
 
-    <!-- Optional 18+ Age Gate (toggle in script.js) -->
-    <div id="ageGate" class="age-gate hidden" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
-        <div class="age-gate-card glass">
-            <h2 id="ageTitle">18+ Confirmation</h2>
-            <p>This website contains adult-oriented information and imagery. You must be 18 years or older to enter.</p>
-            <div class="age-actions">
+    <!-- 18+ Age Gate (Blocks under-18 visitors) -->
+    <div id="ageGate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+        <div class="age-gate-card glass" id="ageGateCard">
+            <div class="age-badge">18+</div>
+            <h2 id="ageTitle">Confirm Your Age</h2>
+            <p id="ageGateText">
+                This website contains adult-oriented information and imagery intended for adults only.
+                You must be 18 years or older to enter.
+            </p>
+            <div class="age-actions" id="ageActions">
                 <button id="enterSiteBtn" class="btn btn-primary">I am 18+ — Enter</button>
-                <a href="https://www.google.com" class="btn btn-outline">Exit</a>
+                <button id="under18Btn" class="btn btn-outline">I am under 18</button>
             </div>
         </div>
     </div>
 
-    <!-- Background: Scribble pattern (nod to original) + ambient glow -->
+    <!-- Light Blue Ambient Background -->
     <div class="bg-layer" aria-hidden="true">
         <div class="bg-scribbles"></div>
         <div class="blob blob-1"></div>
         <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
     </div>
 
     <!-- Sticky Navbar -->
     <header class="navbar" id="navbar">
         <div class="nav-container">
-            <!-- Clicking brand refreshes / returns home -->
-            <a href="/" class="brand" aria-label="Kacey Liv - Reload Home">
+            <a href="#home" class="brand" aria-label="Kacey Liv - Home">
                 <span class="brand-serif">Kacey Liv</span>
             </a>
 
@@ -45,10 +50,11 @@
 
             <nav class="nav-links" id="navLinks" aria-label="Main navigation">
                 <a href="#about" class="nav-link">About</a>
+                <a href="#offerings" class="nav-link">Offerings &amp; Rates</a>
                 <a href="#gallery" class="nav-link">Gallery</a>
-                <a href="#links" class="nav-link">Links</a>
+                <a href="#booking" class="nav-link">Booking</a>
                 <a href="#contact" class="nav-link">Contact</a>
-                <a href="#links" class="nav-cta">Book Now 💋</a>
+                <a href="sms:2045104707" class="nav-cta">Text to Book 💋</a>
             </nav>
         </div>
     </header>
@@ -57,37 +63,42 @@
         <!-- HERO SECTION -->
         <section class="hero" id="home">
             <div class="hero-grid">
-                <!-- Left: Welcome Text & Badges -->
                 <div class="hero-text reveal">
                     <div class="status-pill">
-                        <span class="dot"></span> Independent Companion · Winnipeg, MB
+                        <span class="dot"></span>
+                        Independent Companion · Winnipeg, MB · She/Her
                     </div>
+
                     <h1 class="hero-title">
                         Welcome to my <span class="gradient-text">world</span> 🌍
                     </h1>
+
                     <p class="hero-subtitle">
-                        28-year-old blonde, tattooed companion. Laid-back vibes, dinner dates, and unhurried 2hr+ bookings where deep fantasies come to life.
+                        28-year-old black-haired, tattooed companion and well-respected Winnipeg local.
+                        GFE &amp; more — inclusive menu, no extras and no doing math. Laid-back dinner dates
+                        and unhurried 2hr+ bookings where I can spoil you properly.
                     </p>
+
                     <div class="hero-actions">
-                        <a href="#links" class="btn btn-primary">Visit With Me 💋</a>
-                        <a href="#gallery" class="btn btn-glass">View Gallery</a>
+                        <a href="sms:2045104707" class="btn btn-primary">Text to Book 💋</a>
+                        <a href="#offerings" class="btn btn-glass">Offerings &amp; Rates</a>
+                        <a href="#gallery" class="btn btn-outline-blue">Photo Library</a>
                     </div>
 
-                    <!-- Quick Highlights -->
                     <div class="quick-facts">
                         <div class="fact"><span>Age</span><strong>28</strong></div>
                         <div class="fact"><span>Based In</span><strong>Winnipeg</strong></div>
+                        <div class="fact"><span>Look</span><strong>Brunette</strong></div>
                         <div class="fact"><span>Bookings</span><strong>2hr+ Preferred</strong></div>
-                        <div class="fact"><span>Since</span><strong>2021 / 2023</strong></div>
                     </div>
                 </div>
 
-                <!-- Right: Hero Portrait Slot (Red Dress Photo) -->
+                <!-- Hero Portrait Slot -->
                 <div class="hero-visual reveal">
                     <div class="portrait-frame">
                         <img
                             src="assets/kacey-hero.jpg"
-                            alt="Kacey Liv in red dress"
+                            alt="Kacey Liv — black-haired tattooed companion in Winnipeg"
                             class="portrait-img"
                             onerror="this.style.display='none'; this.parentElement.classList.add('img-missing');"
                         >
@@ -101,68 +112,348 @@
                             <span>Winnipeg · 28</span>
                         </div>
                     </div>
+
+                    <div class="hero-note glass">
+                        <span class="note-dot"></span>
+                        <span>All bookings are taken <strong>by text only</strong> — 204-510-4707</span>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- ABOUT SECTION (Exact Bio from Original + Enhancements) -->
+        <!-- ABOUT SECTION -->
         <section class="section about-section" id="about">
             <div class="container">
                 <div class="section-header reveal">
                     <span class="section-tag">About Me</span>
                     <h2 class="section-title">My Little Slice of Heaven</h2>
+                    <p class="section-desc">GFE &amp; More · Well-respected Winnipeg local</p>
                 </div>
 
                 <div class="about-grid">
                     <div class="about-card glass reveal">
                         <p class="lead">
-                            Hello! I am Kacey Liv! Welcome to my little slice of heaven.
+                            Hi, I’m Kacey Liv — and if you’ve spent any time in the Winnipeg scene,
+                            you’ve probably heard my name.
                         </p>
 
                         <p>
-                            I am a 28 year old Blonde tattooed companion based out of Winnipeg Manitoba. I started my journey in this industry in 2021 with the HoneyPot group starting with sexually charged erotic massage sessions.
+                            I’m a 28-year-old black-haired, tattooed companion born and raised right here in
+                            Winnipeg. I’m known around the city as a well-respected local who keeps things
+                            honest, low-key, and genuinely fun. No makeup, no fillers, no enhancements — just
+                            lashes, tattoos, and the real me. Often imitated, never duplicated.
                         </p>
 
                         <p>
-                            I thoroughly enjoyed my time with my massage group, though I always felt I was missing out in some way. I took a step back to focus on personal goals and in 2023 I re-entered the industry and joined a local Spa... there I fell Inlove with my crafts and really started to flourish and find my groove within the Industry.
+                            I got my start back in 2021 with the HoneyPot group doing sexually charged erotic
+                            massage sessions. I loved that chapter, but after a while I felt like I was missing
+                            something, so I stepped back to focus on personal goals. In 2023 I jumped back in
+                            at a local spa, and that’s where everything clicked. I fell in love with the craft,
+                            found my groove, and really came into my own.
                         </p>
 
                         <p>
-                            Fast forward to now and I am an experienced independent companion who really enjoys the more laid back life. Dinner dates and longer bookings (2hr+) are my preferred options. It gives me time to fully pamper you in every way, get to know you on a deeper level and find those deep hidden fantasies to make them come to life.
+                            These days I work independently and I’ve built a reputation I’m proud of. I’m not
+                            a flash-in-the-pan or someone hiding behind edited photos and a copied menu.<b> My 
+                            countless reviews on <a style="color: blue;"href="https://perb.cc/xenforo/search/29833034/?q=kacey+liv&o=date" target="_blank">perb</a> speak for themselves </b>— and they actually match the
+                            service you get. No YMMV, no surprises, no doing math. Everything is inclusive and
+                            straightforward.
+                        </p>
+
+                        <p>
+                            I’m at my best with laid-back, unhurried bookings: dinner dates, 2-hour-plus
+                            sessions, and evenings where we can actually slow down and enjoy each other. That’s
+                            where I can pamper you properly, get to know the person behind the booking, and
+                            bring those deeper fantasies to life. Whether you’re after GFE, PSE, a proper
+                            erotic massage, or a virtual girlfriend experience, I’ve got you covered — and I
+                            make it easy.
+                        </p>
+
+                        <p>
+                            I keep a small circle of regulars for a reason: I value respect, clear
+                            communication, and people who treat this like a real appointment. If you’re new,
+                            just send me a proper intro with your name, age, ethnicity, time, and the type of
+                            booking you’re looking for, and we’ll go from there. Simple, easy, down to the
+                            point.
+                        </p>
+
+                        <p class="signoff">
+                            Looking forward to meeting you — I think you’ll see why the reviews talk. 💋
                         </p>
                     </div>
 
-                    <!-- Sidebar Vibe Cards -->
                     <aside class="about-sidebar reveal">
                         <div class="info-tile glass">
-                            <h3>Experience</h3>
+                            <h3>At a Glance</h3>
                             <ul>
-                                <li>Independent Companion</li>
-                                <li>HoneyPot Group Alumna (2021)</li>
-                                <li>Local Spa Re-entry (2023)</li>
-                                <li>2hr+ & Dinner Dates</li>
+                                <li>Independent Companion · Winnipeg</li>
+                                <li>28 · Black / Brunette · Tattooed</li>
+                                <li>Started 2021 — HoneyPot Group</li>
+                                <li>Local Spa Re-entry — 2023</li>
+                                <li>GFE, PSE, Erotic Massage &amp; Virtual GF</li>
+                                <li>2hr+ &amp; Dinner Dates Preferred</li>
+                                <li>Well-Respected Local · Reviews on p3rb</li>
                             </ul>
                         </div>
+
+                        <div class="quote-tile glass accent-tile">
+                            <span class="quote-mark">“</span>
+                            <p>Often imitated but never duplicated 🖤</p>
+                        </div>
+
                         <div class="info-tile glass accent-tile">
-                            <h3>Ideal Booking</h3>
-                            <p>Unrushed evenings, dinner dates, and longer sessions where we can explore every fantasy at our own pace.</p>
-                            <a href="#links" class="inline-link">See Booking Links →</a>
+                            <h3>My Promise</h3>
+                            <p>
+                                Inclusive menu options — no extras and having to do math. Meet a provider
+                                with reviews that match the service. No YMMV.
+                            </p>
+                            <a href="#offerings" class="inline-link">See Offerings &amp; Rates →</a>
                         </div>
                     </aside>
                 </div>
             </div>
         </section>
 
-        <!-- GALLERY / PHOTO PLACEHOLDERS -->
+        <!-- OFFERINGS & RATES SECTION -->
+        <section class="section offerings-section" id="offerings">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Offerings &amp; Rates</span>
+                    <h2 class="section-title">What I Offer &amp; What’s Included</h2>
+                    <p class="section-desc">
+                        GFE &amp; More · Inclusive menu · No extras, no doing math · Reviews match the service
+                    </p>
+                </div>
+
+                <!-- Service Cards -->
+                <div class="offerings-grid reveal">
+                    <article class="offering-card glass">
+                        <div class="offering-icon">💙</div>
+                        <h3>GFE — Girlfriend Experience</h3>
+                        <p>
+                            Included in every booking. Warm, affectionate, attentive company that feels like
+                            a real date — easy conversation, chemistry, cuddling, and genuine connection
+                            instead of a rushed routine.
+                        </p>
+                        <span class="offering-tag">Included in all sessions</span>
+                    </article>
+
+                    <article class="offering-card glass">
+                        <div class="offering-icon">🔥</div>
+                        <h3>PSE — Pornstar Experience</h3>
+                        <p>
+                            For when you want the heat turned all the way up. Raw, uninhibited energy with
+                            none of the watered-down stuff. Available as an add-on to any session.
+                        </p>
+                        <span class="offering-tag">+$150 Add-On</span>
+                    </article>
+
+                    <article class="offering-card glass">
+                        <div class="offering-icon">💆‍♀️</div>
+                        <h3>Erotic Massage</h3>
+                        <p>
+                            Where I started, and still one of my favourite things to do. Slow, sensual,
+                            full-body relaxation that builds naturally into more. Unhurried and all about
+                            your comfort.
+                        </p>
+                        <span class="offering-tag">Available · Ask when booking</span>
+                    </article>
+
+                    <article class="offering-card glass">
+                        <div class="offering-icon">📱</div>
+                        <h3>Virtual Girlfriend</h3>
+                        <p>
+                            Out of town or just need some company? Flirty texts, voice notes, and
+                            personalized attention online when we can’t meet in person.
+                        </p>
+                        <span class="offering-tag">Virtual GFE</span>
+                    </article>
+
+                    <article class="offering-card glass">
+                        <div class="offering-icon">👯‍♀️</div>
+                        <h3>Duos — FMF &amp; MFM</h3>
+                        <p>
+                            Available with a trusted, vetted local partner. Double the attention, double
+                            the fun. Message early so we can coordinate schedules.
+                        </p>
+                        <span class="offering-tag">FMF &amp; MFM Available</span>
+                    </article>
+
+                    <article class="offering-card glass">
+                        <div class="offering-icon">🍷</div>
+                        <h3>Dinner Dates &amp; 2hr+</h3>
+                        <p>
+                            My preferred way to meet. Unhurried evenings, good food, real conversation, and
+                            time to explore every fantasy at our own pace.
+                        </p>
+                        <span class="offering-tag">Preferred Booking Style</span>
+                    </article>
+
+                    <article class="offering-card glass">
+                        <div class="offering-icon">🏨</div>
+                        <h3>Outcalls to Major Hotels</h3>
+                        <p>
+                            Available to all major hotels in Winnipeg with a deposit. Let me know your
+                            hotel and timing when you reach out.
+                        </p>
+                        <span class="offering-tag">Deposit Required</span>
+                    </article>
+
+                    <article class="offering-card glass">
+                        <div class="offering-icon">✨</div>
+                        <h3>Inclusive Menu</h3>
+                        <p>
+                            No hidden fees, no nickel-and-diming, no extras and having to do math. What you
+                            see is what you get — and my reviews match the service.
+                        </p>
+                        <span class="offering-tag">No YMMV</span>
+                    </article>
+                </div>
+
+                <!-- Rates Tables -->
+                <div class="rates-wrap reveal">
+                    <div class="rates-header">
+                        <h3 class="rates-title">Session Rates</h3>
+                        <p class="rates-sub">
+                            All sessions include GFE &amp; my inclusive menu. PSE is an optional +$150 add-on.
+                        </p>
+                    </div>
+
+                    <div class="rates-grid">
+                        <!-- Incall -->
+                        <div class="rate-card glass">
+                            <div class="rate-card-head">
+                                <h4>Incall</h4>
+                                <span class="rate-badge">Winnipeg</span>
+                            </div>
+                            <ul class="rate-list">
+                                <li>
+                                    <div>
+                                        <strong>30 Minutes</strong>
+                                        <small>+$150 for PSE</small>
+                                    </div>
+                                    <span class="price">$250</span>
+                                </li>
+                                <li>
+                                    <div>
+                                        <strong>45 Minutes</strong>
+                                        <small>+$150 for PSE</small>
+                                    </div>
+                                    <span class="price">$300</span>
+                                </li>
+                                <li>
+                                    <div>
+                                        <strong>60 Minutes</strong>
+                                        <small>+$150 for PSE</small>
+                                    </div>
+                                    <span class="price">$350</span>
+                                </li>
+                                <li>
+                                    <div>
+                                        <strong>90 Minutes</strong>
+                                        <small>+$150 for PSE</small>
+                                    </div>
+                                    <span class="price">$650</span>
+                                </li>
+                                <li>
+                                    <div>
+                                        <strong>120 Minutes</strong>
+                                        <small>+$150 for PSE</small>
+                                    </div>
+                                    <span class="price">$700</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Touring -->
+                        <div class="rate-card glass">
+                            <div class="rate-card-head">
+                                <h4>Touring</h4>
+                                <span class="rate-badge">Out of Town</span>
+                            </div>
+                            <ul class="rate-list">
+                                <li>
+                                    <div>
+                                        <strong>30 Minutes</strong>
+                                        <small>+$150 for PSE</small>
+                                    </div>
+                                    <span class="price">$300</span>
+                                </li>
+                                <li>
+                                    <div>
+                                        <strong>45 Minutes</strong>
+                                        <small>+$150 for PSE</small>
+                                    </div>
+                                    <span class="price">$350</span>
+                                </li>
+                                <li>
+                                    <div>
+                                        <strong>60 Minutes</strong>
+                                        <small>+$150 for PSE</small>
+                                    </div>
+                                    <span class="price">$400</span>
+                                </li>
+                                <li>
+                                    <div>
+                                        <strong>90 Minutes</strong>
+                                        <small>+$150 for PSE</small>
+                                    </div>
+                                    <span class="price">$700</span>
+                                </li>
+                                <li>
+                                    <div>
+                                        <strong>120 Minutes</strong>
+                                        <small>+$150 for PSE</small>
+                                    </div>
+                                    <span class="price">$800</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Policies -->
+                <div class="policies-wrap reveal">
+                    <div class="section-header compact">
+                        <span class="section-tag">Policies</span>
+                        <h2 class="section-title">Deposits &amp; Cancellations</h2>
+                    </div>
+
+                    <div class="policies-grid">
+                        <div class="policy-card glass">
+                            <h3>Deposits</h3>
+                            <p>Bookings more than 24Hr in advance require a $100 deposit.</p>
+                        </div>
+
+                        <div class="policy-card glass">
+                            <h3>Cancellations</h3>
+                            <p>
+                                I understand life happens and things can come up last minute.
+                            </p>
+                            <p>
+                                If you would like to prebook more than 24 hours in advance, I require a $100
+                                deposit; less than 24 hours or same day I do not. I just appreciate that if
+                                you need to cancel, that you tell me as soon as possible. If it’s last minute
+                                (less than 24hrs before) it would either: a) forfeit your deposit, or b)
+                                require a $100 cancellation fee to rebook. With more than 24hr notice your
+                                deposit would still stand.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALLERY / PHOTO LIBRARY SECTION -->
         <section class="section gallery-section" id="gallery">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-tag">Gallery</span>
-                    <h2 class="section-title">Pictures </h2>
+                    <span class="section-tag">Photo Library</span>
+                    <h2 class="section-title">Pictures</h2>
                 </div>
 
-                <!-- Wide Banner Slot (matches screenshot 2 "Kacey Liv" pink banner) -->
-                <div class="banner-slot glass reveal" data-lightbox="assets/kacey-banner.jpg" data-caption="Kacey Liv Banner">
+                <!-- Wide Banner Slot -->
+                <div class="banner-slot glass reveal" data-lightbox="assets/kacey-banner.jpg" data-caption="Kacey Liv — Banner">
                     <img
                         src="assets/kacey-banner.jpg"
                         alt="Kacey Liv Banner"
@@ -170,80 +461,170 @@
                     >
                     <div class="img-placeholder">
                         <span class="placeholder-icon">🖼️</span>
-                        <span>Wide Banner Slot (Pink "Kacey Liv" Graphic)</span>
+                        <span>Wide Banner Slot</span>
                         <small>Replace <code>assets/kacey-banner.jpg</code></small>
                     </div>
                 </div>
 
-                <!-- 4-Photo Grid Slots -->
-                <div class="gallery-grid">
-                    <div class="gallery-item glass reveal" data-lightbox="assets/kacey-1.jpg" data-caption="Kacey Liv — Photo 1">
-                        <img src="assets/kacey-1.jpg" alt="Kacey Liv photo 1" onerror="this.style.display='none'; this.parentElement.classList.add('img-missing');">
+                <!-- Gallery Filter Controls -->
+                <div class="gallery-filters reveal" role="tablist" aria-label="Gallery categories">
+                    <button class="filter-btn active" data-filter="all">All Photos</button>
+                    <button class="filter-btn" data-filter="portrait">Portraits</button>
+                    <button class="filter-btn" data-filter="glam">Glam</button>
+                    <button class="filter-btn" data-filter="lifestyle">Lifestyle</button>
+                    <button class="filter-btn" data-filter="dinner">Outfit / Dinner</button>
+                </div>
+
+                <!-- 12-Photo Library Grid -->
+                <div class="gallery-grid" id="galleryGrid">
+                    <div class="gallery-item glass reveal" data-category="portrait" data-lightbox="assets/kacey-1.jpg" data-caption="Kacey Liv — Photo 1">
+                        <img src="assets/kacey-1.jpg" alt="Kacey Liv portrait 1" onerror="this.style.display='none'; this.parentElement.classList.add('img-missing');">
                         <div class="img-placeholder">
                             <span class="placeholder-icon">📷</span>
                             <span>Photo Slot 1</span>
                             <small><code>assets/kacey-1.jpg</code></small>
                         </div>
                     </div>
-                    <div class="gallery-item glass reveal" data-lightbox="assets/kacey-2.jpg" data-caption="Kacey Liv — Photo 2">
-                        <img src="assets/kacey-2.jpg" alt="Kacey Liv photo 2" onerror="this.style.display='none'; this.parentElement.classList.add('img-missing');">
+
+                    <div class="gallery-item glass reveal" data-category="glam" data-lightbox="assets/kacey-2.jpg" data-caption="Kacey Liv — Photo 2">
+                        <img src="assets/kacey-2.jpg" alt="Kacey Liv glam photo 2" onerror="this.style.display='none'; this.parentElement.classList.add('img-missing');">
                         <div class="img-placeholder">
                             <span class="placeholder-icon">📷</span>
                             <span>Photo Slot 2</span>
                             <small><code>assets/kacey-2.jpg</code></small>
                         </div>
                     </div>
-                    <div class="gallery-item glass reveal" data-lightbox="assets/kacey-3.jpg" data-caption="Kacey Liv — Photo 3">
-                        <img src="assets/kacey-3.jpg" alt="Kacey Liv photo 3" onerror="this.style.display='none'; this.parentElement.classList.add('img-missing');">
+
+                    <div class="gallery-item glass reveal" data-category="portrait" data-lightbox="assets/kacey-3.jpg" data-caption="Kacey Liv — Photo 3">
+                        <img src="assets/kacey-3.jpg" alt="Kacey Liv portrait 3" onerror="this.style.display='none'; this.parentElement.classList.add('img-missing');">
                         <div class="img-placeholder">
                             <span class="placeholder-icon">📷</span>
                             <span>Photo Slot 3</span>
                             <small><code>assets/kacey-3.jpg</code></small>
                         </div>
                     </div>
-                    <div class="gallery-item glass reveal" data-lightbox="assets/kacey-4.jpg" data-caption="Kacey Liv — Photo 4">
-                        <img src="assets/kacey-4.jpg" alt="Kacey Liv photo 4" onerror="this.style.display='none'; this.parentElement.classList.add('img-missing');">
+
+                    <div class="gallery-item glass reveal" data-category="lifestyle" data-lightbox="assets/kacey-4.jpg" data-caption="Kacey Liv — Photo 4">
+                        <img src="assets/kacey-4.jpg" alt="Kacey Liv lifestyle photo 4" onerror="this.style.display='none'; this.parentElement.classList.add('img-missing');">
                         <div class="img-placeholder">
                             <span class="placeholder-icon">📷</span>
                             <span>Photo Slot 4</span>
                             <small><code>assets/kacey-4.jpg</code></small>
                         </div>
                     </div>
+
+                    <div class="gallery-item glass reveal" data-category="dinner" data-lightbox="assets/kacey-5.jpg" data-caption="Kacey Liv — Photo 5">
+                        <img src="assets/kacey-5.jpg" alt="Kacey Liv dinner outfit photo 5" onerror="this.style.display='none'; this.parentElement.classList.add('img-missing');">
+                        <div class="img-placeholder">
+                            <span class="placeholder-icon">📷</span>
+                            <span>Photo Slot 5</span>
+                            <small><code>assets/kacey-5.jpg</code></small>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item glass reveal" data-category="glam" data-lightbox="assets/kacey-6.jpg" data-caption="Kacey Liv — Photo 6">
+                        <img src="assets/kacey-6.jpg" alt="Kacey Liv glam photo 6" onerror="this.style.display='none'; this.parentElement.classList.add('img-missing');">
+                        <div class="img-placeholder">
+                            <span class="placeholder-icon">📷</span>
+                            <span>Photo Slot 6</span>
+                            <small><code>assets/kacey-6.jpg</code></small>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item glass reveal" data-category="portrait" data-lightbox="assets/kacey-7.jpg" data-caption="Kacey Liv — Photo 7">
+                        <img src="assets/kacey-7.jpg" alt="Kacey Liv portrait 7" onerror="this.style.display='none'; this.parentElement.classList.add('img-missing');">
+                        <div class="img-placeholder">
+                            <span class="placeholder-icon">📷</span>
+                            <span>Photo Slot 7</span>
+                            <small><code>assets/kacey-7.jpg</code></small>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item glass reveal" data-category="lifestyle" data-lightbox="assets/kacey-8.jpg" data-caption="Kacey Liv — Photo 8">
+                        <img src="assets/kacey-8.jpg" alt="Kacey Liv lifestyle photo 8" onerror="this.style.display='none'; this.parentElement.classList.add('img-missing');">
+                        <div class="img-placeholder">
+                            <span class="placeholder-icon">📷</span>
+                            <span>Photo Slot 8</span>
+                            <small><code>assets/kacey-8.jpg</code></small>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item glass reveal" data-category="dinner" data-lightbox="assets/kacey-9.jpg" data-caption="Kacey Liv — Photo 9">
+                        <img src="assets/kacey-9.jpg" alt="Kacey Liv dinner outfit photo 9" onerror="this.style.display='none'; this.parentElement.classList.add('img-missing');">
+                        <div class="img-placeholder">
+                            <span class="placeholder-icon">📷</span>
+                            <span>Photo Slot 9</span>
+                            <small><code>assets/kacey-9.jpg</code></small>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item glass reveal" data-category="glam" data-lightbox="assets/kacey-10.jpg" data-caption="Kacey Liv — Photo 10">
+                        <img src="assets/kacey-10.jpg" alt="Kacey Liv glam photo 10" onerror="this.style.display='none'; this.parentElement.classList.add('img-missing');">
+                        <div class="img-placeholder">
+                            <span class="placeholder-icon">📷</span>
+                            <span>Photo Slot 10</span>
+                            <small><code>assets/kacey-10.jpg</code></small>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item glass reveal" data-category="portrait" data-lightbox="assets/kacey-11.jpg" data-caption="Kacey Liv — Photo 11">
+                        <img src="assets/kacey-11.jpg" alt="Kacey Liv portrait 11" onerror="this.style.display='none'; this.parentElement.classList.add('img-missing');">
+                        <div class="img-placeholder">
+                            <span class="placeholder-icon">📷</span>
+                            <span>Photo Slot 11</span>
+                            <small><code>assets/kacey-11.jpg</code></small>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item glass reveal" data-category="lifestyle" data-lightbox="assets/kacey-12.jpg" data-caption="Kacey Liv — Photo 12">
+                        <img src="assets/kacey-12.jpg" alt="Kacey Liv lifestyle photo 12" onerror="this.style.display='none'; this.parentElement.classList.add('img-missing');">
+                        <div class="img-placeholder">
+                            <span class="placeholder-icon">📷</span>
+                            <span>Photo Slot 12</span>
+                            <small><code>assets/kacey-12.jpg</code></small>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- LINKS SECTION ("MY LINKS" + Social Media SVGs) -->
-        <section class="section links-section" id="links">
+        <!-- BOOKING & LINKS SECTION -->
+        <section class="section links-section" id="booking">
             <div class="container narrow">
                 <div class="section-header reveal">
-                    <span class="section-tag">My Links</span>
+                    <span class="section-tag">Booking &amp; Links</span>
                     <h2 class="section-title">Connect &amp; Book</h2>
+                    <p class="section-desc">
+                        📱 I only take bookings on my text number 
+                    </p>
                 </div>
 
-                <!-- Main Primary Link Buttons (matching screenshot) -->
+                <!-- Primary Booking Links -->
                 <div class="primary-links reveal">
-                    <a href="tel:2045104707" target="_blank" rel="noopener noreferrer" class="big-link-card glass primary-glow">
+                    <a href="sms:2045104707" class="big-link-card glass primary-glow">
                         <div class="big-link-left">
-                            <span class="big-link-kicker">Text &amp; SMS</span>
-                            <span class="big-link-title">VISIT WITH ME 💋</span>
+                            <span class="big-link-kicker">Text &amp; SMS — Bookings Only</span>
+                            <span class="big-link-title">TEXT TO BOOK  · 204-510-4707</span>
                         </div>
                         <span class="big-link-arrow">→</span>
                     </a>
 
+
                     <a href="https://www.loyalfans.com/kaceyliv" target="_blank" rel="noopener noreferrer" class="big-link-card glass">
                         <div class="big-link-left">
-                            <span class="big-link-kicker">Exclusive Content &amp; DMs</span>
+                            <span class="big-link-kicker">Exclusive Content &amp; DMs </span>
                             <span class="big-link-title">LOYAL FANS 🔞</span>
                         </div>
                         <span class="big-link-arrow">→</span>
                     </a>
                 </div>
 
-                <!-- Social Media Accurate SVG Row -->
+                <!-- Social Media Row -->
                 <div class="social-block glass reveal">
-                    <h3 class="social-heading">Follow &amp; Message Directly</h3>
-                    <p class="social-sub">Tap an icon to open the profile or start a text.</p>
+                    <h3 class="social-heading">Socials — Follow &amp; Content</h3>
+                    <p class="social-sub">
+                        Tap an icon to follow or view content. For bookings, text 204-510-4707.
+                    </p>
 
                     <div class="social-grid">
                         <!-- Telegram -->
@@ -264,20 +645,14 @@
                             <span>Instagram</span>
                         </a>
 
-                        <!-- X (Twitter) -->
+                        <!-- X / Twitter -->
                         <a href="https://x.com/littlebbriot" target="_blank" rel="noopener noreferrer" class="social-item" aria-label="X (Twitter)" title="X (Twitter)">
                             <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                             <span>X / Twitter</span>
                         </a>
 
-                        <!-- SMS / Text Message -->
-                        <!-- <a href="tel:2045104707" class="social-item" aria-label="Text Message (SMS)" title="Text Message">
-                            <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 11H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z"/></svg>
-                            <span>phone</span>
-                        </a> -->
-
-                        <!-- Butterfly (Bluesky / Custom Link as in original) -->
-                        <a href="https://bsky.app/profile/kaceylivwpg.bsky.social" target="_blank" rel="noopener noreferrer" class="social-item" aria-label="Butterfly / Bluesky" title="Butterfly / Bluesky">
+                        <!-- Bluesky -->
+                        <a href="https://bsky.app/profile/kaceylivwpg.bsky.social" target="_blank" rel="noopener noreferrer" class="social-item" aria-label="Bluesky" title="Bluesky">
                             <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M12 10.5C10.8 8.2 7.8 4 5.2 2.2 2.9.6 2 .9 2 3.2c0 1.5.4 4.4.7 5.5.4 1.5 1.6 2.2 3.5 2.5-2.3.4-3.8 1.3-4.2 2.8-.4 1.5 1.2 2.3 2.8 1.6 2.2-.9 5.2-3.8 7.2-5.1zm0 0c1.2-2.3 4.2-6.5 6.8-8.3 2.3-1.6 3.2-1.3 3.2 1 0 1.5-.4 4.4-.7 5.5-.4 1.5-1.6 2.2-3.5 2.5 2.3.4 3.8 1.3 4.2 2.8.4 1.5-1.2 2.3-2.8 1.6-2.2-.9-5.2-3.8-7.2-5.1z"/></svg>
                             <span>Bluesky</span>
                         </a>
@@ -286,22 +661,87 @@
             </div>
         </section>
 
-        <!-- CONTACT / QUICK CTA FOOTER SECTION -->
+        <!-- AVAILABILITY, HOLIDAY HOURS & BOOKING ETIQUETTE -->
+        <section class="section availability-section" id="availability">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Availability &amp; Booking Etiquette</span>
+                    <h2 class="section-title">Hours, Holiday Schedule &amp; Proper Intros</h2>
+                </div>
+
+                <div class="availability-grid">
+                    <!-- Proper Introduction -->
+                    <div class="avail-card glass reveal">
+                        <h3>📋 Proper Introduction Required</h3>
+                        <p>
+                            Endless texting, trolling, and endless questions will result in a block
+                        </p>
+                        <p>
+                            <strong>Name, age, ethnicity, time, and type of booking</strong> is what makes me
+                            💦 simple, easy, and down to the point 😉
+                        </p>
+                        <ul class="check-list">
+                            <li>Your name</li>
+                            <li>Your age</li>
+                            <li>Your ethnicity</li>
+                            <li>Preferred date &amp; time</li>
+                            <li>Type of booking / length</li>
+                        </ul>
+                    </div>
+
+                    <!-- Phone Hours -->
+                    <div class="avail-card glass reveal">
+                        <h3>📞 Phone &amp; Text Hours</h3>
+                        <p>
+                            Phone answered <strong>9am–9pm</strong> on the days I’m working. My days off
+                            answers will take time — I have other responsibilities and don’t live on my work
+                            phone on my days off. Please have patience when reaching out on those days and
+                            please be respectful of my strict scheduled work hours 💋
+                        </p>
+                        <div class="avail-highlight">
+                            <strong>Text or Call:</strong>
+                            <a href="sms:2045104707">204-510-4707</a>
+                        </div>
+                        <p class="small-note">
+                            Duos Available (FMF &amp; MFM) · Outcalls to all Major Hotels with Deposit
+                        </p>
+                    </div>
+
+                    <!-- Holiday Hours -->
+                    <div class="avail-card glass holiday-card reveal">
+                        <h3>🎄 Holiday Hours 🎄</h3>
+                        <ul class="holiday-list">
+                            <li><span>20th</span><strong>5pm–11pm</strong></li>
+                            <li><span>21st–23rd</span><strong>10am–10pm</strong></li>
+                            <li><span>24th</span><strong>10am–9pm</strong></li>
+                            <li class="off"><span>25th–28th</span><strong>OFF</strong></li>
+                            <li><span>29th &amp; 30th</span><strong>10am–10pm</strong></li>
+                            <li><span>31st</span><strong>Noon–1am</strong></li>
+                            <li><span>1st</span><strong>10am–10pm</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT / QUICK CTA SECTION -->
         <section class="section contact-section" id="contact">
             <div class="container narrow">
                 <div class="contact-card glass reveal">
+                    <span class="section-tag">Text to Book</span>
                     <h2>Ready to Book or Have a Question?</h2>
-                    <p>Reach out via Telegram, Snapchat, or text with your preferred date, time, and booking length (2hr+ encouraged).</p>
+                    <p>
+                        Reach out by text with your name, age, ethnicity, preferred date/time, and booking
+                        length (2hr+ encouraged). Please include the type of booking you’re looking for.
+                    </p>
 
-                    <div class="contact-actions">
-                        <!-- Copy contact button uses JS -->
-                        <button class="btn btn-primary" id="copyContactBtn" data-copy="+1 (204) 510-4707">
-                            Copy Phone Number 📋
-                        </button>
-                        <a href="https://t.me/KaceyLivWpg" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
-                            Message on Telegram
-                        </a>
+                    <div class="contact-phone-display">
+                        <a href="sms:2045104707">204-510-4707</a>
                     </div>
+
+                    <p class="contact-footnote">
+                        📱 Bookings are taken by text only 
+                    </p>
                 </div>
             </div>
         </section>
@@ -310,12 +750,13 @@
     <!-- FOOTER -->
     <footer class="footer">
         <div class="container footer-inner">
-            <a href="./" class="footer-brand">Kacey Liv</a>
+            <a href="#home" class="footer-brand">Kacey Liv</a>
             <p class="footer-copy">&copy; <span id="year"></span> Kacey Liv · Winnipeg, MB · All rights reserved.</p>
             <div class="footer-links">
                 <a href="#about">About</a>
+                <a href="#offerings">Offerings &amp; Rates</a>
                 <a href="#gallery">Gallery</a>
-                <a href="#links">Links</a>
+                <a href="#booking">Booking</a>
                 <a href="#contact">Contact</a>
             </div>
         </div>
@@ -324,8 +765,12 @@
     <!-- Lightbox Modal for Gallery -->
     <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Image preview">
         <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
-        <img id="lightboxImg" src="" alt="Preview">
-        <p id="lightboxCaption" class="lightbox-caption"></p>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">&#8249;</button>
+        <div class="lightbox-inner">
+            <img id="lightboxImg" src="" alt="Preview">
+            <p id="lightboxCaption" class="lightbox-caption"></p>
+        </div>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">&#8250;</button>
     </div>
 
     <!-- Toast Notification -->
