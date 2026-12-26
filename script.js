@@ -1,19 +1,49 @@
 // ==========================================
-// 1. OPTIONAL 18+ AGE GATE TOGGLE
-// Set to true to show age gate on load, false to disable
+// 1. 18+ AGE GATE (ENABLED BY DEFAULT)
+// - Blocks under-18 visitors
+// - Allows 18+ visitors in
 // ==========================================
-const ENABLE_AGE_GATE = false;
+const ENABLE_AGE_GATE = true;
 
 const ageGate = document.getElementById('ageGate');
+const ageGateCard = document.getElementById('ageGateCard');
+const ageGateText = document.getElementById('ageGateText');
+const ageActions = document.getElementById('ageActions');
 const enterSiteBtn = document.getElementById('enterSiteBtn');
+const under18Btn = document.getElementById('under18Btn');
+const body = document.body;
+
+function unlockSite() {
+    if (ageGate) ageGate.classList.add('hidden');
+    body.classList.remove('age-locked');
+}
+
+if (!ENABLE_AGE_GATE && ageGate) {
+    unlockSite();
+}
 
 if (ENABLE_AGE_GATE && ageGate) {
-    ageGate.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
+    body.classList.add('age-locked');
 
     enterSiteBtn.addEventListener('click', () => {
-        ageGate.classList.add('hidden');
-        document.body.style.overflow = '';
+        unlockSite();
+    });
+
+    under18Btn.addEventListener('click', () => {
+        // Block under-18 visitors
+        ageGateCard.classList.add('age-blocked');
+        ageGateCard.innerHTML = `
+            <div class="age-badge">18+</div>
+            <h2>Access Blocked</h2>
+            <p>
+                Sorry — you must be 18 years or older to view this website.
+                Please close this page and come back when you are of legal age.
+            </p>
+            <div class="age-actions">
+                <a href="https://www.google.com" class="btn btn-outline">Leave Site</a>
+            </div>
+        `;
+        body.classList.add('age-locked');
     });
 }
 
@@ -37,7 +67,6 @@ navToggle.addEventListener('click', () => {
     navToggle.setAttribute('aria-expanded', String(isOpen));
 });
 
-// Close mobile menu when a link is clicked
 navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
         navLinks.classList.remove('open');
@@ -81,42 +110,113 @@ const revealObserver = new IntersectionObserver((entries) => {
 revealEls.forEach(el => revealObserver.observe(el));
 
 // ==========================================
-// 5. GALLERY LIGHTBOX
+// 5. GALLERY FILTERING
+// ==========================================
+const filterBtns = document.querySelectorAll('.filter-btn');
+const galleryItems = document.querySelectorAll('.gallery-item');
+
+filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+
+        galleryItems.forEach(item => {
+            const category = item.getAttribute('data-category');
+            const show = filter === 'all' || category === filter;
+            item.classList.toggle('is-hidden', !show);
+        });
+    });
+});
+
+// ==========================================
+// 6. GALLERY LIGHTBOX WITH PREV / NEXT
 // ==========================================
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightboxImg');
 const lightboxCaption = document.getElementById('lightboxCaption');
 const lightboxClose = document.getElementById('lightboxClose');
+const lightboxPrev = document.getElementById('lightboxPrev');
+const lightboxNext = document.getElementById('lightboxNext');
 
-document.querySelectorAll('[data-lightbox]').forEach(el => {
-    el.addEventListener('click', () => {
-        const src = el.getAttribute('data-lightbox');
-        const caption = el.getAttribute('data-caption') || '';
+const lightboxTriggers = Array.from(document.querySelectorAll('[data-lightbox]'));
+let currentLightboxIndex = -1;
 
-        // If the image file doesn't exist yet, show a friendly note instead of broken preview
+function openLightbox(index) {
+    const el = lightboxTriggers[index];
+    if (!el) return;
+
+    const innerImg = el.querySelector('img');
+    if (innerImg && innerImg.style.display === 'none') {
+        showToast('Add an image to assets/ to preview it here 📸');
+        return;
+    }
+
+    currentLightboxIndex = index;
+    lightboxImg.src = el.getAttribute('data-lightbox');
+    lightboxCaption.textContent = el.getAttribute('data-caption') || '';
+    lightbox.classList.remove('hidden');
+}
+
+function closeLightbox() {
+    lightbox.classList.add('hidden');
+    currentLightboxIndex = -1;
+}
+
+function showAdjacentLightbox(direction) {
+    if (currentLightboxIndex === -1) return;
+    let nextIndex = currentLightboxIndex + direction;
+
+    // Skip items whose images are missing
+    let attempts = 0;
+    while (attempts < lightboxTriggers.length) {
+        if (nextIndex < 0) nextIndex = lightboxTriggers.length - 1;
+        if (nextIndex >= lightboxTriggers.length) nextIndex = 0;
+
+        const el = lightboxTriggers[nextIndex];
         const innerImg = el.querySelector('img');
-        if (innerImg && innerImg.style.display === 'none') {
-            showToast('Add an image to assets/ to preview it here 📸');
+        const missing = innerImg && innerImg.style.display === 'none';
+
+        if (!missing) {
+            openLightbox(nextIndex);
             return;
         }
+        nextIndex += direction;
+        attempts++;
+    }
+    showToast('Add images to assets/ to preview the gallery 📸');
+}
 
-        lightboxImg.src = src;
-        lightboxCaption.textContent = caption;
-        lightbox.classList.remove('hidden');
-    });
+lightboxTriggers.forEach((el, index) => {
+    el.addEventListener('click', () => openLightbox(index));
 });
 
-lightboxClose.addEventListener('click', () => lightbox.classList.add('hidden'));
+lightboxClose.addEventListener('click', closeLightbox);
+
 lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) lightbox.classList.add('hidden');
+    if (e.target === lightbox) closeLightbox();
+});
+
+lightboxPrev.addEventListener('click', (e) => {
+    e.stopPropagation();
+    showAdjacentLightbox(-1);
+});
+
+lightboxNext.addEventListener('click', (e) => {
+    e.stopPropagation();
+    showAdjacentLightbox(1);
 });
 
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') lightbox.classList.add('hidden');
+    if (lightbox.classList.contains('hidden')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') showAdjacentLightbox(-1);
+    if (e.key === 'ArrowRight') showAdjacentLightbox(1);
 });
 
 // ==========================================
-// 6. COPY CONTACT TO CLIPBOARD + TOAST
+// 7. COPY CONTACT TO CLIPBOARD + TOAST
 // ==========================================
 const toast = document.getElementById('toast');
 let toastTimer;
@@ -142,6 +242,9 @@ if (copyBtn) {
 }
 
 // ==========================================
-// 7. AUTO YEAR
+// 8. AUTO YEAR
 // ==========================================
-document.getElementById('year').textContent = new Date().getFullYear();
+const yearEl = document.getElementById('year');
+if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+}
